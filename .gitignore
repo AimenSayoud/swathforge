@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Processed local rasters & Zarr stores (regenerated via `eo-atlas demo-export`)
+data/processed/
+
+# Terraform local state
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+
+# Next.js showcase build outputs
+site/node_modules/
+site/.next/
+site/out/
+
+# Environment & OS
+.env
+.DS_Store
+*.log

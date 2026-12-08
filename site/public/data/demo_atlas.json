@@ -1,0 +1,361 @@
+{
+  "generated_by": "eo_engine.demo_pipeline (deterministic benchmark run)",
+  "aois": [
+    {
+      "id": "biebrza-pl",
+      "name": "Biebrza Marshes (Poland)",
+      "country": "PL",
+      "ecosystem": "Riverine Fen & Sedge Wetland",
+      "bbox": [
+        22.65,
+        53.3,
+        22.85,
+        53.45
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.68,
+              53.32
+            ],
+            [
+              22.82,
+              53.32
+            ],
+            [
+              22.82,
+              53.43
+            ],
+            [
+              22.68,
+              53.43
+            ],
+            [
+              22.68,
+              53.32
+            ]
+          ]
+        ]
+      },
+      "area_km2": 114.2,
+      "timeseries": [
+        {
+          "date": "2026-03-15",
+          "ndvi": 0.0684,
+          "ndvi_p10": -0.341,
+          "ndvi_p90": 0.3908,
+          "s2_valid_pct": 99.75,
+          "ndwi": -0.1641,
+          "rvi": 0.7024,
+          "s1_valid_pct": 100.0,
+          "vv_db": -11.772
+        },
+        {
+          "date": "2026-04-14",
+          "ndvi": 0.299,
+          "ndvi_p10": -0.2674,
+          "ndvi_p90": 0.5847,
+          "s2_valid_pct": 23.07,
+          "ndwi": -0.4245,
+          "rvi": 0.7609,
+          "s1_valid_pct": 100.0,
+          "vv_db": -11.299
+        },
+        {
+          "date": "2026-05-14",
+          "ndvi": 0.2247,
+          "ndvi_p10": -0.3503,
+          "ndvi_p90": 0.6889,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.3499,
+          "rvi": 0.7922,
+          "s1_valid_pct": 100.0,
+          "vv_db": -10.975
+        },
+        {
+          "date": "2026-06-13",
+          "ndvi": 0.2399,
+          "ndvi_p10": -0.3548,
+          "ndvi_p90": 0.7371,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.3733,
+          "rvi": 0.8053,
+          "s1_valid_pct": 100.0,
+          "vv_db": -10.818
+        },
+        {
+          "date": "2026-07-13",
+          "ndvi": 0.2437,
+          "ndvi_p10": -0.3504,
+          "ndvi_p90": 0.7383,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.3744,
+          "rvi": 0.8064,
+          "s1_valid_pct": 100.0,
+          "vv_db": -10.813
+        },
+        {
+          "date": "2026-08-12",
+          "ndvi": 0.2229,
+          "ndvi_p10": -0.3329,
+          "ndvi_p90": 0.6911,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.3497,
+          "rvi": 0.7934,
+          "s1_valid_pct": 100.0,
+          "vv_db": -10.98
+        },
+        {
+          "date": "2026-09-11",
+          "ndvi": 0.2948,
+          "ndvi_p10": -0.3171,
+          "ndvi_p90": 0.5881,
+          "s2_valid_pct": 23.07,
+          "ndwi": -0.4245,
+          "rvi": 0.7625,
+          "s1_valid_pct": 100.0,
+          "vv_db": -11.297
+        },
+        {
+          "date": "2026-10-11",
+          "ndvi": 0.0699,
+          "ndvi_p10": -0.3446,
+          "ndvi_p90": 0.3907,
+          "s2_valid_pct": 99.75,
+          "ndwi": -0.1647,
+          "rvi": 0.7035,
+          "s1_valid_pct": 100.0,
+          "vv_db": -11.77
+        }
+      ],
+      "zarr_variables": [
+        "ndmi",
+        "ndvi",
+        "ndwi",
+        "rvi",
+        "vv_db"
+      ],
+      "zarr_time_steps": 8
+    },
+    {
+      "id": "markermeer-nl",
+      "name": "Markermeer Fringe (Netherlands)",
+      "country": "NL",
+      "ecosystem": "Shallow Lake & Reed Marsh Margin",
+      "bbox": [
+        5.1,
+        52.45,
+        5.3,
+        52.6
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.13,
+              52.47
+            ],
+            [
+              5.27,
+              52.47
+            ],
+            [
+              5.27,
+              52.58
+            ],
+            [
+              5.13,
+              52.58
+            ],
+            [
+              5.13,
+              52.47
+            ]
+          ]
+        ]
+      },
+      "area_km2": 116.8,
+      "timeseries": [
+        {
+          "date": "2026-03-15",
+          "ndvi": 0.1402,
+          "ndvi_p10": -0.314,
+          "ndvi_p90": 0.3972,
+          "s2_valid_pct": 99.75,
+          "ndwi": -0.0781,
+          "rvi": 0.7375,
+          "s1_valid_pct": 100.0,
+          "vv_db": -13.063
+        },
+        {
+          "date": "2026-04-14",
+          "ndvi": 0.5587,
+          "ndvi_p10": 0.5211,
+          "ndvi_p90": 0.5944,
+          "s2_valid_pct": 23.07,
+          "ndwi": -0.5512,
+          "rvi": 0.8082,
+          "s1_valid_pct": 100.0,
+          "vv_db": -12.696
+        },
+        {
+          "date": "2026-05-14",
+          "ndvi": 0.3286,
+          "ndvi_p10": -0.3131,
+          "ndvi_p90": 0.6932,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.1675,
+          "rvi": 0.8463,
+          "s1_valid_pct": 100.0,
+          "vv_db": -12.446
+        },
+        {
+          "date": "2026-06-13",
+          "ndvi": 0.3543,
+          "ndvi_p10": -0.3231,
+          "ndvi_p90": 0.7417,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.1867,
+          "rvi": 0.8675,
+          "s1_valid_pct": 100.0,
+          "vv_db": -12.332
+        },
+        {
+          "date": "2026-07-13",
+          "ndvi": 0.3578,
+          "ndvi_p10": -0.3121,
+          "ndvi_p90": 0.7404,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.1888,
+          "rvi": 0.866,
+          "s1_valid_pct": 100.0,
+          "vv_db": -12.321
+        },
+        {
+          "date": "2026-08-12",
+          "ndvi": 0.3256,
+          "ndvi_p10": -0.311,
+          "ndvi_p90": 0.6929,
+          "s2_valid_pct": 100.0,
+          "ndwi": -0.1679,
+          "rvi": 0.8477,
+          "s1_valid_pct": 100.0,
+          "vv_db": -12.453
+        },
+        {
+          "date": "2026-09-11",
+          "ndvi": 0.5582,
+          "ndvi_p10": 0.5221,
+          "ndvi_p90": 0.5936,
+          "s2_valid_pct": 23.07,
+          "ndwi": -0.5499,
+          "rvi": 0.8052,
+          "s1_valid_pct": 100.0,
+          "vv_db": -12.694
+        },
+        {
+          "date": "2026-10-11",
+          "ndvi": 0.1409,
+          "ndvi_p10": -0.3061,
+          "ndvi_p90": 0.3956,
+          "s2_valid_pct": 99.75,
+          "ndwi": -0.0778,
+          "rvi": 0.7353,
+          "s1_valid_pct": 100.0,
+          "vv_db": -13.061
+        }
+      ],
+      "zarr_variables": [
+        "ndmi",
+        "ndvi",
+        "ndwi",
+        "rvi",
+        "vv_db"
+      ],
+      "zarr_time_steps": 8
+    }
+  ],
+  "cog_validation": [
+    {
+      "path": "data/processed/cogs/biebrza-pl/2026-06-13_s2_ndvi.tif",
+      "is_valid": true,
+      "is_tiled": true,
+      "block_shapes": [
+        [
+          32,
+          32
+        ]
+      ],
+      "overviews": [
+        2,
+        4
+      ],
+      "crs": "EPSG:4326",
+      "compression": "DEFLATE",
+      "errors": []
+    },
+    {
+      "path": "data/processed/cogs/markermeer-nl/2026-06-13_s2_ndvi.tif",
+      "is_valid": true,
+      "is_tiled": true,
+      "block_shapes": [
+        [
+          32,
+          32
+        ]
+      ],
+      "overviews": [
+        2,
+        4
+      ],
+      "crs": "EPSG:4326",
+      "compression": "DEFLATE",
+      "errors": []
+    }
+  ],
+  "zarr_cubes": [
+    {
+      "store_path": "data/processed/zarr/biebrza-pl.zarr",
+      "aoi_name": "Biebrza Marshes (Poland)",
+      "crs": "EPSG:4326",
+      "variables": [
+        "ndmi",
+        "ndvi",
+        "ndwi",
+        "rvi",
+        "vv_db"
+      ],
+      "time_steps": 8,
+      "start_date": "2026-03-15",
+      "end_date": "2026-10-11",
+      "shape_yx": [
+        64,
+        64
+      ],
+      "chunks": {}
+    },
+    {
+      "store_path": "data/processed/zarr/markermeer-nl.zarr",
+      "aoi_name": "Markermeer Fringe (Netherlands)",
+      "crs": "EPSG:4326",
+      "variables": [
+        "ndmi",
+        "ndvi",
+        "ndwi",
+        "rvi",
+        "vv_db"
+      ],
+      "time_steps": 8,
+      "start_date": "2026-03-15",
+      "end_date": "2026-10-11",
+      "shape_yx": [
+        64,
+        64
+      ],
+      "chunks": {}
+    }
+  ]
+}
