@@ -1,14 +1,14 @@
-# eo-cloud-atlas
+# swathforge
 
-[![CI](https://github.com/AimenSayoud/eo-cloud-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/AimenSayoud/eo-cloud-atlas/actions/workflows/ci.yml)
-[![Interactive Showcase](https://img.shields.io/badge/Live-Interactive%20Showcase-0c6e63.svg)](https://aimensayoud.github.io/eo-cloud-atlas/)
+[![CI](https://github.com/AimenSayoud/swathforge/actions/workflows/ci.yml/badge.svg)](https://github.com/AimenSayoud/swathforge/actions/workflows/ci.yml)
+[![Interactive Showcase](https://img.shields.io/badge/Live-Interactive%20Showcase-0c6e63.svg)](https://aimensayoud.github.io/swathforge/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Live Interactive Cloud-EO Showcase:** [aimensayoud.github.io/eo-cloud-atlas](https://aimensayoud.github.io/eo-cloud-atlas/) — explore Optical vs. all-weather SAR split-screen continuity, multi-date zonal time-series, and COG vs. Zarr architecture directly in your browser.
+> **Live Interactive Cloud-EO Showcase:** [aimensayoud.github.io/swathforge](https://aimensayoud.github.io/swathforge/) — explore Optical vs. all-weather SAR split-screen continuity, multi-date zonal time-series, and COG vs. Zarr architecture directly in your browser.
 
 Cloud-native **Sentinel-1 (SAR)** and **Sentinel-2 (Optical)** Earth Observation platform built with **STAC**, **Cloud-Optimized GeoTIFFs (COG)**, **xarray/Zarr cubes**, **PostGIS**, **FastAPI + TiTiler**, **Docker**, and **Terraform (AWS S3 + IAM + CORS)**.
 
-![Multi-Sensor Optical vs SAR Continuity](docs/assets/eo-cloud-atlas-timeseries.svg)
+![Multi-Sensor Optical vs SAR Continuity](docs/assets/swathforge-timeseries.svg)
 
 ## Architecture
 
@@ -40,8 +40,8 @@ flowchart LR
 ## Quick Start
 
 ```bash
-git clone https://github.com/AimenSayoud/eo-cloud-atlas.git
-cd eo-cloud-atlas
+git clone https://github.com/AimenSayoud/swathforge.git
+cd swathforge
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
@@ -65,7 +65,7 @@ docker compose up --build
 ## QGIS Integration (COGs & Dynamic Tiles)
 
 With TiTiler enabled (`pip install ".[cloud]"`):
-1. **Dynamic XYZ layer:** Add `http://127.0.0.1:8000/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=s3://eo-cloud-atlas/cogs/biebrza-pl/2026-06-13_s2_ndvi.tif&colormap_name=viridis&rescale=-0.2,0.8` in QGIS *XYZ Tiles*.
+1. **Dynamic XYZ layer:** Add `http://127.0.0.1:8000/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=s3://swathforge/cogs/biebrza-pl/2026-06-13_s2_ndvi.tif&colormap_name=viridis&rescale=-0.2,0.8` in QGIS *XYZ Tiles*.
 2. **Direct COG read:** Load any S3/MinIO COG directly via GDAL `/vsicurl/` using HTTP Range requests — zero full-file downloads required.
 
 ## Engineering Trade-offs

@@ -1,4 +1,4 @@
-"""FastAPI application for eo-cloud-atlas (PostGIS spatial queries + optional TiTiler COG tiles)."""
+"""FastAPI application for swathforge (PostGIS spatial queries + optional TiTiler COG tiles)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from eo_engine.zarr_cube import inspect_zarr_cube
 store = SpatialStore(database_url=settings.database_url)
 
 app = FastAPI(
-    title="eo-cloud-atlas API",
+    title="swathforge API",
     version="0.1.0",
     description=(
         "Cloud-native Sentinel-1 SAR & Sentinel-2 Optical platform: "

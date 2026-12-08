@@ -34,7 +34,7 @@ jobs:
         run: npm ci
       - name: Type-check and build static Next.js export
         env:
-          NEXT_PUBLIC_BASE_PATH: /eo-cloud-atlas
+          NEXT_PUBLIC_BASE_PATH: /swathforge
         run: |
           npm run typecheck
           npm run build

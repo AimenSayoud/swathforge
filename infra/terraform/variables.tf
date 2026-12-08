@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "bucket_name" {
   description = "Globally unique S3 bucket name for COGs and Zarr cubes."
   type        = string
-  default     = "eo-cloud-atlas-artifacts-eu"
+  default     = "swathforge-artifacts-eu"
 }
 
 variable "environment" {

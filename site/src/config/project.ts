@@ -1,8 +1,8 @@
 import type { ProjectConfig } from '@/types/project';
 
 export const PROJECT: ProjectConfig = {
-  slug: 'eo-cloud-atlas',
-  name: 'eo-cloud-atlas',
+  slug: 'swathforge',
+  name: 'swathforge',
   badgeText: 'Cloud-Native EO · CI Verified',
   domainKicker: 'STAC · COG · XARRAY / ZARR · POSTGIS · FASTAPI + TITILER · TERRAFORM',
   headline: 'Cloud-native Sentinel-1 SAR and Sentinel-2 Optical analytics from STAC to PostGIS and QGIS.',
@@ -12,9 +12,9 @@ export const PROJECT: ProjectConfig = {
     'European environmental monitoring relies on Sentinel-2 optical indices that frequently drop out under persistent cloud cover, while legacy GIS workflows copy multi-hundred-MB GeoTIFFs locally instead of streaming tiled COGs and chunked Zarr cubes from cloud object storage.',
   solutionOverview:
     'Pairs a modular Python EO engine (`eo_engine`) writing both structurally validated COGs (for TiTiler & QGIS `/vsicurl/` map tiling) and chunked CF-1.8 Zarr cubes (for fast temporal slicing) with a typed FastAPI + PostGIS API, lean 3-container Docker Compose stack, and CI-validated AWS Terraform IaC.',
-  repoUrl: 'https://github.com/AimenSayoud/eo-cloud-atlas',
-  ciBadgeUrl: 'https://github.com/AimenSayoud/eo-cloud-atlas/actions/workflows/ci.yml/badge.svg',
-  ciRunUrl: 'https://github.com/AimenSayoud/eo-cloud-atlas/actions',
+  repoUrl: 'https://github.com/AimenSayoud/swathforge',
+  ciBadgeUrl: 'https://github.com/AimenSayoud/swathforge/actions/workflows/ci.yml/badge.svg',
+  ciRunUrl: 'https://github.com/AimenSayoud/swathforge/actions',
   licenseLabel: 'MIT License',
   hasCitation: true,
   theme: {
@@ -73,14 +73,14 @@ export const PROJECT: ProjectConfig = {
   ],
   stack: ['Python 3.11 / 3.12', 'STAC (pystac-client)', 'COG (rasterio / GDAL)', 'xarray / Zarr v3', 'PostGIS', 'FastAPI', 'Pydantic v2', 'TiTiler', 'Shapely / PyProj', 'Docker Compose', 'Terraform (AWS S3 / IAM)', 'pytest', 'Ruff'],
   quickstartCommands: [
-    'git clone https://github.com/AimenSayoud/eo-cloud-atlas.git && cd eo-cloud-atlas',
+    'git clone https://github.com/AimenSayoud/swathforge.git && cd swathforge',
     'python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"',
     'eo-atlas demo-export && pytest -q',
     'uvicorn api.main:app --reload   # OpenAPI docs at http://127.0.0.1:8000/docs',
   ],
   screenshots: [
     {
-      src: '/screenshots/eo-cloud-atlas-timeseries.svg',
+      src: '/screenshots/swathforge-timeseries.svg',
       title: 'Multi-Sensor Sentinel-2 NDVI vs Sentinel-1 RVI Continuity',
       caption: 'Deterministic pipeline output from `eo-atlas demo-export` showing cloud-obscured Sentinel-2 epochs versus 100% all-weather Sentinel-1 C-band RVI continuity.',
     },

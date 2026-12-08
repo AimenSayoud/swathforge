@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "eo-cloud-atlas"
+name = "swathforge"
 version = "0.1.0"
 description = "Cloud-native Sentinel-1 SAR & Sentinel-2 Optical platform: STAC discovery, COG & xarray/Zarr cubes, PostGIS zonal analytics, FastAPI + TiTiler, and Terraform IaC."
 readme = "README.md"

@@ -17,7 +17,7 @@ resource "aws_s3_bucket" "eo_artifacts" {
   bucket = var.bucket_name
 
   tags = {
-    Project     = "eo-cloud-atlas"
+    Project     = "swathforge"
     Environment = var.environment
     ManagedBy   = "terraform"
   }
@@ -109,6 +109,6 @@ data "aws_iam_policy_document" "eo_rw" {
 
 resource "aws_iam_policy" "eo_rw" {
   name        = "${var.bucket_name}-rw-policy"
-  description = "Least-privilege read/write access to COG and Zarr prefixes for eo-cloud-atlas."
+  description = "Least-privilege read/write access to COG and Zarr prefixes for swathforge."
   policy      = data.aws_iam_policy_document.eo_rw.json
 }
