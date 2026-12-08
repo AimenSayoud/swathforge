@@ -4,7 +4,33 @@ export const PROJECT: ProjectConfig = {
   slug: 'swathforge',
   name: 'swathforge',
   badgeText: 'Cloud-Native EO · CI Verified',
-  domainKicker: 'STAC · COG · XARRAY / ZARR · POSTGIS · FASTAPI + TITILER · TERRAFORM',
+  domainKicker: 'Cloud-native Earth Observation · Sentinel-1 SAR & Sentinel-2 Optical',
+  heroMedia: {
+    src: '/screenshots/biebrza_s2_maps.png',
+    alt: 'Real 2025 Copernicus Sentinel-2 L2A True-Color RGB, NDVI, and NDWI maps over Biebrza Marshes, Poland',
+    caption: 'Biebrza Marshes, Poland — Sentinel-2 L2A (2025-07-02, 0.0% cloud)',
+    meta: 'STAC · EPSG:4326',
+  },
+  datasets: [
+    {
+      name: '2025 Copernicus STAC Scene Catalog',
+      format: 'CSV',
+      summary: '16 real Sentinel-2 L2A & Sentinel-1 RTC acquisitions with STAC IDs, cloud %, CRS, and valid clear-pixel coverage.',
+      repoPath: 'results/biebrza_2025_scenes.csv',
+    },
+    {
+      name: 'Multi-Sensor Zonal Time-Series',
+      format: 'CSV',
+      summary: 'Per-date NDVI, NDWI, NDMI (optical) and RVI, VV backscatter in dB (C-band SAR) across the 2025 growing season.',
+      repoPath: 'results/biebrza_2025_zonal_timeseries.csv',
+    },
+    {
+      name: 'Biebrza Marshes Benchmark AOI',
+      format: 'GeoJSON',
+      summary: 'Exact WGS84 boundary polygon [22.65, 53.30, 22.85, 53.45] used for Planetary Computer STAC search and zonal stats.',
+      repoPath: 'results/biebrza_2025_aoi.geojson',
+    },
+  ],
   headline: 'Cloud-native Sentinel-1 SAR and Sentinel-2 Optical analytics from STAC to PostGIS and QGIS.',
   summary:
     'Reproducible cloud-native Earth Observation platform combining public STAC discovery, Sentinel-2 SCL cloud masking, Sentinel-1 all-weather RVI, verified Cloud-Optimized GeoTIFFs (COG), consolidated xarray/Zarr cubes, FastAPI + PostGIS spatial queries, TiTiler dynamic tiles, and AWS S3/IAM Terraform IaC.',
