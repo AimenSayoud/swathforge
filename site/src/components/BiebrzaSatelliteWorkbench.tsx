@@ -34,36 +34,15 @@ export function BiebrzaSatelliteWorkbench() {
 
   return (
     <div className="lab-card">
-      {/* Top toolbar */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '1rem',
-          flexWrap: 'wrap',
-          borderBottom: '1px solid var(--border)',
-          paddingBottom: '1rem',
-          marginBottom: '1.25rem',
-        }}
-      >
-        <div>
-          <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem' }}>
-            {realBiebrza.aoi_name}
-          </strong>
-          <span
-            style={{
-              marginLeft: '0.75rem',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.78rem',
-              color: 'var(--ink-muted)',
-            }}
-          >
+      <div className="wb-toolbar">
+        <div className="wb-toolbar-title">
+          <strong>{realBiebrza.aoi_name}</strong>
+          <span className="wb-meta-mono">
             BBOX [{realBiebrza.bbox.join(', ')}] · Planetary Computer STAC
           </span>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+        <div className="wb-preset-group" role="group" aria-label="Split-screen presets">
           {[
             { label: 'Full S2 NDVI', val: 98 },
             { label: '50 / 50 Split', val: 50 },
@@ -81,110 +60,39 @@ export function BiebrzaSatelliteWorkbench() {
         </div>
       </div>
 
-      {/* Main 60/40 Split Workbench */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '1.5rem',
-          alignItems: 'start',
-        }}
-      >
+      <div className="wb-split-wide">
         {/* Left: Real Satellite Map Split-Screen Comparator */}
         <div style={{ minWidth: 0 }}>
           <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              aspectRatio: '4 / 3',
-              overflow: 'hidden',
-              borderRadius: '10px',
-              border: '1px solid var(--border-strong)',
-              background: '#0b1220',
-            }}
+            className="wb-map-stage"
             role="img"
             aria-label="Interactive split-screen comparison between real 2025 Copernicus Sentinel-2 L2A NDVI and Sentinel-1 C-band SAR RVI over Biebrza Marshes"
           >
             <img
               src={`${basePath}/maps/biebrza_s1_rvi.png`}
               alt="Real 2025 Sentinel-1 C-band SAR RVI over Biebrza Marshes"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+              className="wb-map-layer"
             />
             <img
               src={`${basePath}/maps/biebrza_s2_ndvi.png`}
               alt="Real 2025 Sentinel-2 L2A NDVI over Biebrza Marshes"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                clipPath: `inset(0 ${100 - swipePct}% 0 0)`,
-              }}
+              className="wb-map-layer"
+              style={{ clipPath: `inset(0 ${100 - swipePct}% 0 0)` }}
             />
 
-            <span
-              style={{
-                position: 'absolute',
-                top: '0.75rem',
-                left: '0.75rem',
-                background: 'rgba(11, 15, 20, 0.84)',
-                color: '#6ee7b7',
-                padding: '0.28rem 0.6rem',
-                borderRadius: '6px',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.73rem',
-                fontWeight: 600,
-              }}
-            >
-              S2 L2A NDVI · {realBiebrza.best_s2.date} ({realBiebrza.best_s2.clear_pct.toFixed(0)}% clear)
+            <span className="wb-map-badge wb-map-badge-left">
+              S2 NDVI · {realBiebrza.best_s2.date}
             </span>
-
-            <span
-              style={{
-                position: 'absolute',
-                top: '0.75rem',
-                right: '0.75rem',
-                background: 'rgba(11, 15, 20, 0.84)',
-                color: '#7dd3fc',
-                padding: '0.28rem 0.6rem',
-                borderRadius: '6px',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.73rem',
-                fontWeight: 600,
-              }}
-            >
-              S1 RTC SAR RVI · {realBiebrza.best_s1.date} ({realBiebrza.best_s1.valid_pct.toFixed(0)}% valid)
+            <span className="wb-map-badge wb-map-badge-right">
+              S1 SAR RVI · {realBiebrza.best_s1.date}
             </span>
-
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                bottom: 0,
-                left: `${swipePct}%`,
-                width: '2px',
-                background: '#ffffff',
-                boxShadow: '0 0 8px rgba(0,0,0,0.75)',
-              }}
-            />
+            <div className="wb-map-divider" style={{ left: `${swipePct}%` }} />
           </div>
 
-          <div style={{ marginTop: '0.85rem' }}>
-            <label
-              htmlFor="swathforge-swipe-slider"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                fontSize: '0.8rem',
-                color: 'var(--ink-muted)',
-                marginBottom: '0.35rem',
-              }}
-            >
-              <span>Drag to compare Optical NDVI (left) vs. C-band SAR RVI (right)</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontVariantNumeric: 'tabular-nums' }}>
-                {swipePct}%
-              </span>
+          <div className="wb-slider-wrap">
+            <label htmlFor="swathforge-swipe-slider" className="wb-slider-label">
+              <span>Compare Optical NDVI (left) vs. C-band SAR RVI (right)</span>
+              <span className="wb-meta-mono">{swipePct}%</span>
             </label>
             <input
               id="swathforge-swipe-slider"
@@ -193,41 +101,35 @@ export function BiebrzaSatelliteWorkbench() {
               max={100}
               value={swipePct}
               onChange={(e) => setSwipePct(Number.parseInt(e.target.value, 10))}
-              style={{ width: '100%' }}
+              className="wb-slider-input"
             />
           </div>
         </div>
 
         {/* Right: Real 2025 STAC Acquisition Inspector */}
-        <div className="lab-panel" style={{ minWidth: 0 }}>
-          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+        <div className="lab-panel">
+          <div className="lab-tabs" role="tablist" aria-label="Sensor collection">
             <button
               type="button"
+              role="tab"
+              aria-selected={sensorTab === 's2'}
               className={`lab-tab ${sensorTab === 's2' ? 'active' : ''}`}
               onClick={() => switchSensor('s2')}
             >
-              Sentinel-2 L2A ({S2_SCENES.length} scenes)
+              Sentinel-2 L2A ({S2_SCENES.length})
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={sensorTab === 's1'}
               className={`lab-tab ${sensorTab === 's1' ? 'active' : ''}`}
               onClick={() => switchSensor('s1')}
             >
-              Sentinel-1 RTC ({S1_SCENES.length} scenes)
+              Sentinel-1 RTC ({S1_SCENES.length})
             </button>
           </div>
 
-          {/* Clickable Acquisition Rows */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.35rem',
-              maxHeight: '260px',
-              overflowY: 'auto',
-              paddingRight: '0.2rem',
-            }}
-          >
+          <div className="wb-list wb-list-scroll">
             {activeList.map((scene, idx) => {
               const isSelected = idx === selectedIdx;
               const primaryMetric =
@@ -239,54 +141,22 @@ export function BiebrzaSatelliteWorkbench() {
                   key={scene.stac_id}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '94px 1fr auto',
-                    gap: '0.5rem',
-                    alignItems: 'center',
-                    textAlign: 'left',
-                    padding: '0.55rem 0.75rem',
-                    borderRadius: '6px',
-                    border: `1px solid ${isSelected ? 'var(--accent)' : 'var(--border)'}`,
-                    background: isSelected ? 'var(--accent-soft)' : 'var(--surface)',
-                    fontSize: '0.82rem',
-                    fontVariantNumeric: 'tabular-nums',
-                  }}
+                  className={`wb-scene-row ${isSelected ? 'active' : ''}`}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{scene.date}</span>
-                  <span style={{ color: 'var(--ink-muted)' }}>{primaryMetric}</span>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.75rem',
-                      color: scene.valid_pct >= 80 ? 'var(--accent)' : 'var(--signal)',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {scene.valid_pct.toFixed(1)}% valid
+                  <span className="wb-scene-date">{scene.date}</span>
+                  <span className="wb-scene-metric">{primaryMetric}</span>
+                  <span className={`wb-scene-valid ${scene.valid_pct < 80 ? 'warn' : ''}`}>
+                    {scene.valid_pct.toFixed(1)}%
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Selected STAC Scene Telemetry */}
           {activeScene && (
-            <div style={{ marginTop: '1rem', paddingTop: '0.9rem', borderTop: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
-                Selected STAC Item ID
-              </div>
-              <code
-                style={{
-                  display: 'block',
-                  fontSize: '0.74rem',
-                  color: 'var(--accent)',
-                  wordBreak: 'break-all',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                {activeScene.stac_id}
-              </code>
+            <div className="wb-telemetry-foot">
+              <span className="wb-query-label">Selected STAC Item ID</span>
+              <code className="wb-stac-id">{activeScene.stac_id}</code>
 
               <div className="lab-kv-grid">
                 {sensorTab === 's2' ? (
