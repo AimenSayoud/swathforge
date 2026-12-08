@@ -28,8 +28,8 @@ export const PROJECT: ProjectConfig = {
     signalDark: '#fb923c',
   },
   metrics: [
+    { label: 'Real 2025 Data', value: '16 Copernicus Scenes', note: 'Biebrza Marshes S2 L2A + S1 RTC' },
     { label: 'Cloud Formats', value: 'COG + Zarr v3', note: 'DEFLATE tiled COGs + CF-1.8 Zarr' },
-    { label: 'Sensors Fused', value: 'S1 SAR + S2 Opt', note: 'SCL cloud mask + all-weather RVI' },
     { label: 'Spatial API', value: 'FastAPI + PostGIS', note: 'Pydantic v2 + optional TiTiler' },
     { label: 'Cloud & CI', value: 'Terraform + Py 3.12', note: 'AWS S3/CORS/IAM + 10 pytest gates' },
   ],
@@ -80,9 +80,19 @@ export const PROJECT: ProjectConfig = {
   ],
   screenshots: [
     {
-      src: '/screenshots/swathforge-timeseries.svg',
-      title: 'Multi-Sensor Sentinel-2 NDVI vs Sentinel-1 RVI Continuity',
-      caption: 'Deterministic pipeline output from `eo-atlas demo-export` showing cloud-obscured Sentinel-2 epochs versus 100% all-weather Sentinel-1 C-band RVI continuity.',
+      src: '/screenshots/biebrza_s2_maps.png',
+      title: 'Real 2025 Sentinel-2 L2A Maps — Biebrza Marshes, Poland',
+      caption: 'Streamed from Microsoft Planetary Computer STAC (2025-07-02, 0.0% cloud): True-Color RGB (B04/B03/B02), SCL-masked NDVI, and NDWI surface water.',
+    },
+    {
+      src: '/screenshots/biebrza_s1_sar_maps.png',
+      title: 'Real 2025 Sentinel-1 C-band SAR Maps — All-Weather Coverage',
+      caption: 'Real Sentinel-1 RTC dual-pol acquisition over Biebrza Marshes: VV Backscatter (dB) and Radar Vegetation Index (RVI) with 100% cloud-free coverage.',
+    },
+    {
+      src: '/screenshots/biebrza_2025_timeseries.png',
+      title: 'Real 2025 Multi-Sensor Zonal Time-Series (16 Acquisitions)',
+      caption: 'Optical Sentinel-2 NDVI and valid clear-% vs all-weather Sentinel-1 SAR RVI across 2025. Raw CSV & GeoJSON datasets in `results/`.',
     },
   ],
   labTitle: 'Optical vs. SAR Continuity & Cloud-Format Explorer',

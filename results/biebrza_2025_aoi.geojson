@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Biebrza Marshes (Poland)",
+        "source": "Microsoft Planetary Computer STAC (2025)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.65,
+              53.3
+            ],
+            [
+              22.85,
+              53.3
+            ],
+            [
+              22.85,
+              53.45
+            ],
+            [
+              22.65,
+              53.45
+            ],
+            [
+              22.65,
+              53.3
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

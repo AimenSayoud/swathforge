@@ -85,67 +85,84 @@ export function InteractiveLab() {
             style={{ width: '100%', marginBottom: '0.7rem' }}
           />
 
-          <svg
-            viewBox="0 0 460 190"
-            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px', border: '1px solid var(--border)' }}
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              aspectRatio: '4 / 3',
+              overflow: 'hidden',
+              borderRadius: '6px',
+              border: '1px solid var(--border)',
+              background: '#0f172a',
+            }}
             role="img"
-            aria-label="Split-screen Sentinel-2 optical cloud mask versus Sentinel-1 SAR continuity"
+            aria-label="Real 2025 Copernicus Sentinel-2 NDVI versus Sentinel-1 SAR RVI split-screen comparison over Biebrza Marshes"
           >
-            <defs>
-              <clipPath id="clip-optical">
-                <rect x="0" y="0" width={(460 * swipePct) / 100} height="190" />
-              </clipPath>
-              <clipPath id="clip-sar">
-                <rect x={(460 * swipePct) / 100} y="0" width={460 - (460 * swipePct) / 100} height="190" />
-              </clipPath>
-            </defs>
-
-            {/* Right layer: All-weather Sentinel-1 SAR RVI (100% valid pixels) */}
-            <g clipPath="url(#clip-sar)">
-              <rect x="0" y="0" width="460" height="190" fill="#0f293a" />
-              <ellipse cx="230" cy="98" rx="145" ry="62" fill="#0e7490" fillOpacity="0.65" />
-              <ellipse cx="230" cy="98" rx="82" ry="36" fill="#2dd4bf" fillOpacity="0.55" />
-              <path d="M 35 162 Q 160 110, 290 132 T 435 66" fill="none" stroke="#99f6e4" strokeWidth="2.2" strokeOpacity="0.6" />
-              <text x="446" y="24" textAnchor="end" fill="#5eead4" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
-                S1 C-BAND RVI · {epoch.s1_valid_pct.toFixed(0)}% VALID
-              </text>
-            </g>
-
-            {/* Left layer: Sentinel-2 Optical NDVI with SCL cloud dropout on cloudy dates */}
-            <g clipPath="url(#clip-optical)">
-              <rect x="0" y="0" width="460" height="190" fill="#143326" />
-              <ellipse cx="230" cy="98" rx="145" ry="62" fill="#059669" fillOpacity="0.65" />
-              <ellipse cx="230" cy="98" rx="82" ry="36" fill="#34d399" fillOpacity="0.55" />
-              {epoch.s2_valid_pct < 65 && (
-                <g>
-                  <path
-                    d="M 0 0 L 295 0 L 245 190 L 0 190 Z"
-                    fill="#cbd5e1"
-                    fillOpacity="0.82"
-                  />
-                  <text x="16" y="96" fill="#334155" fontSize="11" fontWeight="700" fontFamily="var(--font-mono)">
-                    SCL CLOUD MASKED (NaN)
-                  </text>
-                  <text x="16" y="114" fill="#475569" fontSize="10" fontFamily="var(--font-mono)">
-                    Only {epoch.s2_valid_pct.toFixed(1)}% optical pixels clear
-                  </text>
-                </g>
-              )}
-              <text x="14" y="24" fill="#a7f3d0" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
-                S2 L2A NDVI · {epoch.s2_valid_pct.toFixed(0)}% CLEAR
-              </text>
-            </g>
-
-            {/* Divider line */}
-            <line
-              x1={(460 * swipePct) / 100}
-              y1="0"
-              x2={(460 * swipePct) / 100}
-              y2="190"
-              stroke="#ffffff"
-              strokeWidth="2.2"
+            {/* Right base layer: Real 2025 Sentinel-1 C-band SAR RVI */}
+            <img
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/maps/biebrza_s1_rvi.png`}
+              alt="Real 2025 Sentinel-1 C-band SAR RVI over Biebrza Marshes"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
             />
-          </svg>
+            {/* Left clipped layer: Real 2025 Sentinel-2 L2A NDVI */}
+            <img
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/maps/biebrza_s2_ndvi.png`}
+              alt="Real 2025 Sentinel-2 L2A NDVI over Biebrza Marshes"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                clipPath: `inset(0 ${100 - swipePct}% 0 0)`,
+              }}
+            />
+            {/* Labels */}
+            <span
+              style={{
+                position: 'absolute',
+                top: '0.5rem',
+                left: '0.5rem',
+                background: 'rgba(15, 23, 42, 0.78)',
+                color: '#a7f3d0',
+                padding: '0.2rem 0.45rem',
+                borderRadius: '4px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+              }}
+            >
+              REAL S2 L2A NDVI · {epoch.s2_valid_pct.toFixed(0)}% CLEAR
+            </span>
+            <span
+              style={{
+                position: 'absolute',
+                top: '0.5rem',
+                right: '0.5rem',
+                background: 'rgba(15, 23, 42, 0.78)',
+                color: '#5eead4',
+                padding: '0.2rem 0.45rem',
+                borderRadius: '4px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+              }}
+            >
+              REAL S1 SAR RVI · {epoch.s1_valid_pct.toFixed(0)}% VALID
+            </span>
+            {/* Divider line */}
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                bottom: 0,
+                left: `${swipePct}%`,
+                width: '2px',
+                background: '#ffffff',
+                boxShadow: '0 0 6px rgba(0,0,0,0.6)',
+              }}
+            />
+          </div>
 
           <div className="lab-kv-grid">
             <div className="lab-kv">

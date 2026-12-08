@@ -8,7 +8,23 @@
 
 Cloud-native **Sentinel-1 (SAR)** and **Sentinel-2 (Optical)** Earth Observation platform built with **STAC**, **Cloud-Optimized GeoTIFFs (COG)**, **xarray/Zarr cubes**, **PostGIS**, **FastAPI + TiTiler**, **Docker**, and **Terraform (AWS S3 + IAM + CORS)**.
 
-![Multi-Sensor Optical vs SAR Continuity](docs/assets/swathforge-timeseries.svg)
+![Real 2025 Sentinel-2 L2A Maps over Biebrza Marshes](results/figures/biebrza_s2_maps.png)
+
+## Real 2025 Copernicus Satellite Data & Visualizations (`results/`)
+
+Fetched directly from **Microsoft Planetary Computer STAC** over **Biebrza Marshes, Poland** (`[22.65, 53.30, 22.85, 53.45]`, 16 real 2025 Sentinel-2 L2A & Sentinel-1 RTC acquisitions) via [`scripts/fetch_real_satellite_data.py`](scripts/fetch_real_satellite_data.py):
+
+| Artifact | Description | Link |
+|---|---|---|
+| **Sentinel-2 Optical Maps** | True-Color RGB, SCL-masked NDVI, and NDWI (`2025-07-02`, 0% cloud) | [`results/figures/biebrza_s2_maps.png`](results/figures/biebrza_s2_maps.png) |
+| **Sentinel-1 C-band SAR Maps** | All-weather VV Backscatter (dB) & Radar Vegetation Index (RVI) | [`results/figures/biebrza_s1_sar_maps.png`](results/figures/biebrza_s1_sar_maps.png) |
+| **Multi-Sensor Time-Series** | Real 2025 seasonal NDVI + valid clear-% vs all-weather SAR RVI | [`results/figures/biebrza_2025_timeseries.png`](results/figures/biebrza_2025_timeseries.png) |
+| **STAC Scene Catalog (CSV)** | 16 real 2025 Copernicus STAC IDs, cloud cover, CRS & valid pixel % | [`results/biebrza_2025_scenes.csv`](results/biebrza_2025_scenes.csv) |
+| **Zonal Time-Series (CSV)** | Real per-date NDVI, NDWI, NDMI, RVI & VV (dB) zonal statistics | [`results/biebrza_2025_zonal_timeseries.csv`](results/biebrza_2025_zonal_timeseries.csv) |
+| **AOI Boundary (GeoJSON)** | Exact WGS84 polygon (`EPSG:4326`) used for STAC & zonal stats | [`results/biebrza_2025_aoi.geojson`](results/biebrza_2025_aoi.geojson) |
+
+![Real 2025 Sentinel-1 SAR Maps over Biebrza Marshes](results/figures/biebrza_s1_sar_maps.png)
+![Real 2025 Multi-Sensor Time-Series](results/figures/biebrza_2025_timeseries.png)
 
 ## Architecture
 

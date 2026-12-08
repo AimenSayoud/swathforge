@@ -1,0 +1,200 @@
+{
+  "source": "Microsoft Planetary Computer STAC API (Real 2025 Copernicus Sentinel-2 L2A & Sentinel-1 RTC)",
+  "aoi_name": "Biebrza Marshes (Poland)",
+  "bbox": [
+    22.65,
+    53.3,
+    22.85,
+    53.45
+  ],
+  "best_s2": {
+    "id": "S2C_MSIL2A_20250702T094051_R036_T34UFE_20250702T130722",
+    "date": "2025-07-02",
+    "clear_pct": 100.0
+  },
+  "best_s1": {
+    "id": "S1C_IW_GRDH_1SDV_20250930T044300_20250930T044325_004349_0089F6_rtc",
+    "date": "2025-09-30",
+    "valid_pct": 100.0
+  },
+  "s2_series": [
+    {
+      "date": "2025-07-02",
+      "sensor": "sentinel-2",
+      "stac_id": "S2C_MSIL2A_20250702T094051_R036_T34UFE_20250702T130722",
+      "ndvi_mean": 0.3928,
+      "ndwi_mean": -0.3905,
+      "ndmi_mean": 0.0933,
+      "valid_pct": 100.0,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-07-14",
+      "sensor": "sentinel-2",
+      "stac_id": "S2A_MSIL2A_20250714T094121_R036_T34UFE_20250714T112016",
+      "ndvi_mean": 0.3237,
+      "ndwi_mean": -0.3223,
+      "ndmi_mean": 0.0937,
+      "valid_pct": 11.93,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-08-03",
+      "sensor": "sentinel-2",
+      "stac_id": "S2A_MSIL2A_20250803T094121_R036_T34UFE_20250803T120214",
+      "ndvi_mean": 0.396,
+      "ndwi_mean": -0.3819,
+      "ndmi_mean": 0.0906,
+      "valid_pct": 98.51,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-08-06",
+      "sensor": "sentinel-2",
+      "stac_id": "S2B_MSIL2A_20250806T094029_R036_T34UEE_20250806T120944",
+      "ndvi_mean": 0.4968,
+      "ndwi_mean": -0.4501,
+      "ndmi_mean": 0.1954,
+      "valid_pct": 0.35,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-08-21",
+      "sensor": "sentinel-2",
+      "stac_id": "S2C_MSIL2A_20250821T094051_R036_T34UFE_20250821T131718",
+      "ndvi_mean": 0.3952,
+      "ndwi_mean": -0.3928,
+      "ndmi_mean": 0.0872,
+      "valid_pct": 53.09,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-09-05",
+      "sensor": "sentinel-2",
+      "stac_id": "S2B_MSIL2A_20250905T094029_R036_T34UEE_20250905T120415",
+      "ndvi_mean": 0.4459,
+      "ndwi_mean": -0.4158,
+      "ndmi_mean": 0.1205,
+      "valid_pct": 0.43,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-09-20",
+      "sensor": "sentinel-2",
+      "stac_id": "S2C_MSIL2A_20250920T094041_R036_T34UFE_20250920T130302",
+      "ndvi_mean": 0.3819,
+      "ndwi_mean": -0.3723,
+      "ndmi_mean": 0.0692,
+      "valid_pct": 97.62,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    },
+    {
+      "date": "2025-10-02",
+      "sensor": "sentinel-2",
+      "stac_id": "S2A_MSIL2A_20251002T094121_R036_T34UFE_20251002T112120",
+      "ndvi_mean": 0.3596,
+      "ndwi_mean": -0.3696,
+      "ndmi_mean": 0.0583,
+      "valid_pct": 97.92,
+      "rvi_mean": null,
+      "vv_db_mean": null
+    }
+  ],
+  "s1_series": [
+    {
+      "date": "2025-09-10",
+      "sensor": "sentinel-1",
+      "stac_id": "S1A_IW_GRDH_1SDV_20250910T161122_20250910T161147_060928_0796C3_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 44.98,
+      "rvi_mean": 0.8405,
+      "vv_db_mean": -10.888
+    },
+    {
+      "date": "2025-09-12",
+      "sensor": "sentinel-1",
+      "stac_id": "S1A_IW_GRDH_1SDV_20250912T044406_20250912T044431_060950_0797A0_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 100.0,
+      "rvi_mean": 0.8114,
+      "vv_db_mean": -8.152
+    },
+    {
+      "date": "2025-09-16",
+      "sensor": "sentinel-1",
+      "stac_id": "S1C_IW_GRDH_1SDV_20250916T161031_20250916T161056_004152_0083F2_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 100.0,
+      "rvi_mean": 0.7264,
+      "vv_db_mean": -9.62
+    },
+    {
+      "date": "2025-09-21",
+      "sensor": "sentinel-1",
+      "stac_id": "S1C_IW_GRDH_1SDV_20250921T161842_20250921T161907_004225_008625_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 100.0,
+      "rvi_mean": 0.7844,
+      "vv_db_mean": -11.061
+    },
+    {
+      "date": "2025-09-23",
+      "sensor": "sentinel-1",
+      "stac_id": "S1C_IW_GRDH_1SDV_20250923T045113_20250923T045138_004247_0086CC_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 0.43,
+      "rvi_mean": 0.8556,
+      "vv_db_mean": -10.944
+    },
+    {
+      "date": "2025-09-27",
+      "sensor": "sentinel-1",
+      "stac_id": "S1A_IW_GRDH_1SDV_20250927T161957_20250927T162022_061176_07A0BB_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 77.95,
+      "rvi_mean": 0.7469,
+      "vv_db_mean": -11.634
+    },
+    {
+      "date": "2025-09-30",
+      "sensor": "sentinel-1",
+      "stac_id": "S1C_IW_GRDH_1SDV_20250930T044300_20250930T044325_004349_0089F6_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 100.0,
+      "rvi_mean": 0.6609,
+      "vv_db_mean": -10.919
+    },
+    {
+      "date": "2025-10-04",
+      "sensor": "sentinel-1",
+      "stac_id": "S1A_IW_GRDH_1SDV_20251004T161148_20251004T161213_061278_07A4DA_rtc",
+      "ndvi_mean": null,
+      "ndwi_mean": null,
+      "ndmi_mean": null,
+      "valid_pct": 55.73,
+      "rvi_mean": 0.8293,
+      "vv_db_mean": -11.66
+    }
+  ]
+}
